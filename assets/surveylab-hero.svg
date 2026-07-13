@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" role="img" aria-label="Dashboard astratta con grafici">
+  <rect width="1600" height="1000" fill="#e9f0f4"/>
+  <g opacity=".88">
+    <rect x="170" y="120" width="1260" height="760" rx="34" fill="#ffffff"/>
+    <rect x="230" y="185" width="420" height="220" rx="16" fill="#e7f1f7"/>
+    <rect x="710" y="185" width="300" height="220" rx="16" fill="#edf7ef"/>
+    <rect x="1070" y="185" width="300" height="220" rx="16" fill="#fff2e2"/>
+    <rect x="230" y="465" width="520" height="330" rx="16" fill="#f4f7f9"/>
+    <rect x="810" y="465" width="560" height="330" rx="16" fill="#f4f7f9"/>
+  </g>
+  <g fill="none" stroke-linecap="round" stroke-width="24">
+    <path d="M288 330h270" stroke="#286f9d"/>
+    <path d="M288 274h188" stroke="#3f8f68"/>
+    <path d="M288 226h300" stroke="#d58b35"/>
+  </g>
+  <circle cx="860" cy="295" r="74" fill="#3f8f68"/>
+  <path d="M860 221a74 74 0 0 1 62 114L860 295z" fill="#d58b35"/>
+  <path d="M860 295l62 40a74 74 0 0 1-119 22z" fill="#c85b56"/>
+  <g fill="#286f9d">
+    <rect x="1125" y="325" width="36" height="40" rx="8"/>
+    <rect x="1190" y="285" width="36" height="80" rx="8"/>
+    <rect x="1255" y="245" width="36" height="120" rx="8"/>
+  </g>
+  <g fill="none" stroke-width="18" stroke-linecap="round">
+    <path d="M290 705c80-125 170-45 242-145s135-30 170-70" stroke="#286f9d"/>
+    <path d="M875 715h390" stroke="#d6e1e8"/>
+    <path d="M875 650h315" stroke="#3f8f68"/>
+    <path d="M875 585h250" stroke="#d58b35"/>
+    <path d="M875 520h180" stroke="#c85b56"/>
+  </g>
+</svg>

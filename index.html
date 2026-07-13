@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>SurveyLab - Analisi automatica dei questionari</title>
+    <link rel="stylesheet" href="style.css">
+    <script defer src="libs/papaparse.min.js"></script>
+    <script defer src="libs/echarts.min.js"></script>
+    <script defer src="libs/jspdf.umd.min.js"></script>
+    <script defer src="libs/html2pdf.bundle.min.js"></script>
+    <script defer src="libs/xlsx.full.min.js"></script>
+    <script defer src="libs/pptxgen.bundle.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <header class="app-header">
+      <nav class="topbar" aria-label="Navigazione principale">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">S</span>
+          <span>SurveyLab</span>
+        </div>
+        <div class="top-actions">
+          <a class="sample-link" href="assets/esempio-questionario.csv" download>CSV esempio</a>
+        </div>
+      </nav>
+      <section class="hero" id="home">
+        <div class="hero-copy">
+          <p class="eyebrow">Report automatici CSV</p>
+          <h1>SurveyLab</h1>
+          <p class="subtitle">Analisi automatica dei questionari</p>
+        </div>
+        <div class="upload-panel">
+          <label class="dropzone" id="dropzone" for="csvInput">
+            <input id="csvInput" type="file" accept=".csv,text/csv">
+            <span class="upload-icon" aria-hidden="true">CSV</span>
+            <strong>Trascina qui il file CSV</strong>
+            <span>oppure selezionalo dal computer</span>
+            <button class="primary-button" type="button" id="selectFileButton">Seleziona file CSV</button>
+          </label>
+          <div class="file-summary" id="fileSummary" hidden>
+            <div>
+              <span>File</span>
+              <strong id="fileName">-</strong>
+            </div>
+            <div>
+              <span>Record</span>
+              <strong id="recordCount">0</strong>
+            </div>
+            <div>
+              <span>Colonne</span>
+              <strong id="columnCount">0</strong>
+            </div>
+          </div>
+        </div>
+      </section>
+    </header>
+
+    <main class="app-main" id="reportRoot" hidden>
+      <section class="toolbar" aria-label="Filtri e esportazioni">
+        <div class="search-wrap">
+          <label for="questionSearch">Cerca domanda</label>
+          <input id="questionSearch" type="search" placeholder="Scrivi una parola della domanda...">
+        </div>
+        <div class="control-group" role="group" aria-label="Visualizzazione">
+          <button class="icon-button is-active" id="toggleCharts" type="button" aria-pressed="true" title="Nascondi o mostra grafici">Grafici</button>
+          <button class="icon-button" id="sortAlpha" type="button" title="Ordina alfabeticamente">A-Z</button>
+          <button class="icon-button is-active" id="sortOriginal" type="button" title="Ordine originale">Orig.</button>
+        </div>
+        <div class="export-actions" aria-label="Esportazioni">
+          <button type="button" data-export="pdf">PDF</button>
+          <button type="button" data-export="excel">Excel</button>
+          <button type="button" data-export="ppt">PowerPoint</button>
+          <button type="button" data-export="png">PNG</button>
+          <button type="button" data-export="svg">SVG</button>
+          <button type="button" data-export="html">HTML</button>
+        </div>
+      </section>
+
+      <section class="summary-grid" id="summaryGrid" aria-label="Statistiche principali"></section>
+      <section class="questions" id="questionsContainer" aria-label="Analisi per domanda"></section>
+    </main>
+
+    <template id="summaryCardTemplate">
+      <article class="summary-card">
+        <span></span>
+        <strong></strong>
+      </article>
+    </template>
+
+    <template id="questionTemplate">
+      <article class="question-card">
+        <div class="question-head">
+          <div>
+            <span class="question-type"></span>
+            <h2></h2>
+          </div>
+          <div class="question-actions">
+            <button class="question-export" type="button" data-question-export="png" title="Esporta il grafico di questa domanda in PNG">PNG</button>
+            <button class="question-export" type="button" data-question-export="pdf" title="Esporta questa domanda in PDF">PDF</button>
+            <button class="question-export" type="button" data-question-export="svg" title="Esporta il grafico di questa domanda in SVG">SVG</button>
+            <button class="collapse-button" type="button" aria-expanded="true">Nascondi</button>
+          </div>
+        </div>
+        <div class="question-body"></div>
+      </article>
+    </template>
+  </body>
+</html>
